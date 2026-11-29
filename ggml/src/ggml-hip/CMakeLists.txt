@@ -61,16 +61,12 @@ file(GLOB   GGML_HEADERS_ROCM "../ggml-cuda/*.cuh")
 list(APPEND GGML_HEADERS_ROCM "../../include/ggml-cuda.h")
 
 file(GLOB   GGML_SOURCES_ROCM "../ggml-cuda/*.cu")
-file(GLOB   SRCS "../ggml-cuda/template-instances/fattn-tile*.cu")
-list(APPEND GGML_SOURCES_ROCM ${SRCS})
-file(GLOB   SRCS "../ggml-cuda/template-instances/fattn-mma*.cu")
-list(APPEND GGML_SOURCES_ROCM ${SRCS})
 file(GLOB   SRCS "../ggml-cuda/template-instances/mmq*.cu")
 list(APPEND GGML_SOURCES_ROCM ${SRCS})
 file(GLOB   SRCS "../ggml-cuda/template-instances/mmf*.cu")
 list(APPEND GGML_SOURCES_ROCM ${SRCS})
 
-ggml_cuda_fattn_vec_instances(${CMAKE_CURRENT_SOURCE_DIR}/../ggml-cuda SRCS)
+ggml_cuda_fattn_instances(${CMAKE_CURRENT_SOURCE_DIR}/../ggml-cuda SRCS)
 list(APPEND GGML_SOURCES_ROCM ${SRCS}
     ../ggml-cuda/template-instances/fattn-vec-instance-turbo3_0-turbo3_0.cu
     ../ggml-cuda/template-instances/fattn-vec-instance-turbo3_0-q8_0.cu
@@ -114,6 +110,7 @@ list(APPEND GGML_SOURCES_ROCM ${SRCS}
     ../ggml-cuda/template-instances/fattn-vec-instance-iso3_0-turbo4_0.cu
     ../ggml-cuda/template-instances/fattn-vec-instance-planar4_0-planar4_0.cu
     ../ggml-cuda/template-instances/fattn-vec-instance-iso4_0-iso4_0.cu)
+list(REMOVE_DUPLICATES GGML_SOURCES_ROCM)
 
 ggml_add_backend_library(ggml-hip
                          ${GGML_HEADERS_ROCM}
