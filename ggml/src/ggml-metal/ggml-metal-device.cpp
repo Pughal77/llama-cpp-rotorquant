@@ -1940,13 +1940,13 @@ ggml_metal_pipeline_with_params ggml_metal_library_get_pipeline_flash_attn_ext(
     // do bounds checks for the mask?
     const bool bc_mask = op->src[3] && (op->src[3]->ne[1] % 8 != 0);
 
-    const bool is_asym_or_custom = (op->src[1]->type != op->src[2]->type) ||
+    const bool is_asym_or_custom = !use_kv_f16 && ((op->src[1]->type != op->src[2]->type) ||
         is_turbo_or_custom_type(op->src[1]->type) ||
-        is_turbo_or_custom_type(op->src[2]->type);
+        is_turbo_or_custom_type(op->src[2]->type));
 
     if (is_asym_or_custom) {
-        const char * type_k = use_kv_f16 ? "f16" : ggml_type_name(op->src[1]->type);
-        const char * type_v = use_kv_f16 ? "f16" : ggml_type_name(op->src[2]->type);
+        const char * type_k = ggml_type_name(op->src[1]->type);
+        const char * type_v = ggml_type_name(op->src[2]->type);
         snprintf(base, 256, "kernel_flash_attn_ext_k%s_v%s_dk%d_dv%d",
                 type_k,
                 type_v,
@@ -2047,13 +2047,13 @@ ggml_metal_pipeline_with_params ggml_metal_library_get_pipeline_flash_attn_ext_v
         snprintf(qne_suffix, sizeof(qne_suffix), "_q%d_ne%d", nqpsg, ne);
     }
 
-    const bool is_asym_or_custom = (op->src[1]->type != op->src[2]->type) ||
+    const bool is_asym_or_custom = !use_kv_f16 && ((op->src[1]->type != op->src[2]->type) ||
         is_turbo_or_custom_type(op->src[1]->type) ||
-        is_turbo_or_custom_type(op->src[2]->type);
+        is_turbo_or_custom_type(op->src[2]->type));
 
     if (is_asym_or_custom) {
-        const char * type_k = use_kv_f16 ? "f16" : ggml_type_name(op->src[1]->type);
-        const char * type_v = use_kv_f16 ? "f16" : ggml_type_name(op->src[2]->type);
+        const char * type_k = ggml_type_name(op->src[1]->type);
+        const char * type_v = ggml_type_name(op->src[2]->type);
         snprintf(base, 256, "kernel_flash_attn_ext_vec_k%s_v%s_dk%d_dv%d%s",
                 type_k,
                 type_v,

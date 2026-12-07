@@ -103,15 +103,15 @@ if (GGML_METAL_EMBED_LIBRARY)
         set(HEADERS_FOR_SRC ${METALLIB_KERNELS_COMMON})
         file(STRINGS ${SRC} _has_dequantize REGEX "#include \"dequantize\\.h\"")
         file(STRINGS ${SRC} _has_quantize   REGEX "#include \"quantize\\.h\"")
+        if(_has_dequantize)
+            list(APPEND HEADERS_FOR_SRC ${METALLIB_KERNELS_DEQUANTIZE})
+        endif()
         if(_has_dequantize OR _has_quantize)
             list(APPEND HEADERS_FOR_SRC
                 ${METALLIB_KERNELS_TURBO_WHT}
                 ${METALLIB_KERNELS_TURBO_QUANT}
                 ${METALLIB_KERNELS_PLANAR_ISO}
             )
-        endif()
-        if(_has_dequantize)
-            list(APPEND HEADERS_FOR_SRC ${METALLIB_KERNELS_DEQUANTIZE})
         endif()
         if(_has_quantize)
             list(APPEND HEADERS_FOR_SRC ${METALLIB_KERNELS_QUANTIZE})

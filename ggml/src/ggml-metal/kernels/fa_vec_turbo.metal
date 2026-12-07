@@ -144,3 +144,51 @@ template [[host_name("kernel_flash_attn_ext_vec_kturbo4_vq8_0_dk256_dv256")]] ke
 template [[host_name("kernel_flash_attn_ext_vec_kturbo4_vq8_0_dk320_dv256")]] kernel flash_attn_ext_vec_t kernel_flash_attn_ext_vec<FA_TYPES, block_turbo4_0, 32, dequantize_turbo4_0_t4, block_q8_0, 8, dequantize_q8_0_t4, 320, 256, 2>;
 template [[host_name("kernel_flash_attn_ext_vec_kturbo4_vq8_0_dk512_dv512")]] kernel flash_attn_ext_vec_t kernel_flash_attn_ext_vec<FA_TYPES, block_turbo4_0, 32, dequantize_turbo4_0_t4, block_q8_0, 8, dequantize_q8_0_t4, 512, 512, 1>;
 template [[host_name("kernel_flash_attn_ext_vec_kturbo4_vq8_0_dk576_dv512")]] kernel flash_attn_ext_vec_t kernel_flash_attn_ext_vec<FA_TYPES, block_turbo4_0, 32, dequantize_turbo4_0_t4, block_q8_0, 8, dequantize_q8_0_t4, 576, 512, 2>;
+
+// dk512_dv512 for symmetric and mixed custom pairs
+template [[host_name("kernel_flash_attn_ext_vec_kturbo3_vturbo3_dk512_dv512")]] kernel flash_attn_ext_vec_t kernel_flash_attn_ext_vec<FA_TYPES, block_turbo3_0, NL_TURBO3_VEC, dequantize_turbo3_0_t4, block_turbo3_0, NL_TURBO3_VEC, dequantize_turbo3_0_t4, 512, 512, 1>;
+template [[host_name("kernel_flash_attn_ext_vec_kturbo4_vturbo4_dk512_dv512")]] kernel flash_attn_ext_vec_t kernel_flash_attn_ext_vec<FA_TYPES, block_turbo4_0, 32, dequantize_turbo4_0_t4, block_turbo4_0, 32, dequantize_turbo4_0_t4, 512, 512, 1>;
+template [[host_name("kernel_flash_attn_ext_vec_kturbo2_vturbo2_dk512_dv512")]] kernel flash_attn_ext_vec_t kernel_flash_attn_ext_vec<FA_TYPES, block_turbo2_0, NL_TURBO2_VEC, dequantize_turbo2_0_t4, block_turbo2_0, NL_TURBO2_VEC, dequantize_turbo2_0_t4, 512, 512, 1>;
+template [[host_name("kernel_flash_attn_ext_vec_kiso3_viso3_dk512_dv512")]] kernel flash_attn_ext_vec_t kernel_flash_attn_ext_vec<FA_TYPES, block_iso3_0, NL_ISO3_VEC, dequantize_iso3_0_t4, block_iso3_0, NL_ISO3_VEC, dequantize_iso3_0_t4, 512, 512, 1>;
+template [[host_name("kernel_flash_attn_ext_vec_kplanar4_vplanar4_dk512_dv512")]] kernel flash_attn_ext_vec_t kernel_flash_attn_ext_vec<FA_TYPES, block_planar4_0, NL_PLANAR4_VEC, dequantize_planar4_0_t4, block_planar4_0, NL_PLANAR4_VEC, dequantize_planar4_0_t4, 512, 512, 1>;
+template [[host_name("kernel_flash_attn_ext_vec_kiso4_viso4_dk512_dv512")]] kernel flash_attn_ext_vec_t kernel_flash_attn_ext_vec<FA_TYPES, block_iso4_0, NL_ISO4_VEC, dequantize_iso4_0_t4, block_iso4_0, NL_ISO4_VEC, dequantize_iso4_0_t4, 512, 512, 1>;
+template [[host_name("kernel_flash_attn_ext_vec_kplanar3_vplanar3_dk512_dv512")]] kernel flash_attn_ext_vec_t kernel_flash_attn_ext_vec<FA_TYPES, block_planar3_0, NL_PLANAR3_VEC, dequantize_planar3_0_t4, block_planar3_0, NL_PLANAR3_VEC, dequantize_planar3_0_t4, 512, 512, 1>;
+template [[host_name("kernel_flash_attn_ext_vec_kturbo2_vturbo3_dk512_dv512")]] kernel flash_attn_ext_vec_t kernel_flash_attn_ext_vec<FA_TYPES, block_turbo2_0, NL_TURBO2_VEC, dequantize_turbo2_0_t4, block_turbo3_0, NL_TURBO3_VEC, dequantize_turbo3_0_t4, 512, 512, 1>;
+template [[host_name("kernel_flash_attn_ext_vec_kturbo3_vturbo2_dk512_dv512")]] kernel flash_attn_ext_vec_t kernel_flash_attn_ext_vec<FA_TYPES, block_turbo3_0, NL_TURBO3_VEC, dequantize_turbo3_0_t4, block_turbo2_0, NL_TURBO2_VEC, dequantize_turbo2_0_t4, 512, 512, 1>;
+template [[host_name("kernel_flash_attn_ext_vec_kturbo2_vturbo4_dk512_dv512")]] kernel flash_attn_ext_vec_t kernel_flash_attn_ext_vec<FA_TYPES, block_turbo2_0, NL_TURBO2_VEC, dequantize_turbo2_0_t4, block_turbo4_0, 32, dequantize_turbo4_0_t4, 512, 512, 1>;
+template [[host_name("kernel_flash_attn_ext_vec_kturbo4_vturbo2_dk512_dv512")]] kernel flash_attn_ext_vec_t kernel_flash_attn_ext_vec<FA_TYPES, block_turbo4_0, 32, dequantize_turbo4_0_t4, block_turbo2_0, NL_TURBO2_VEC, dequantize_turbo2_0_t4, 512, 512, 1>;
+template [[host_name("kernel_flash_attn_ext_vec_kturbo3_vturbo4_dk512_dv512")]] kernel flash_attn_ext_vec_t kernel_flash_attn_ext_vec<FA_TYPES, block_turbo3_0, NL_TURBO3_VEC, dequantize_turbo3_0_t4, block_turbo4_0, 32, dequantize_turbo4_0_t4, 512, 512, 1>;
+template [[host_name("kernel_flash_attn_ext_vec_kturbo4_vturbo3_dk512_dv512")]] kernel flash_attn_ext_vec_t kernel_flash_attn_ext_vec<FA_TYPES, block_turbo4_0, 32, dequantize_turbo4_0_t4, block_turbo3_0, NL_TURBO3_VEC, dequantize_turbo3_0_t4, 512, 512, 1>;
+
+#define INST_FA_VEC_PAIR(kname, kblk, knl, kdeq, vname, vblk, vnl, vdeq) \
+    template [[host_name("kernel_flash_attn_ext_vec_k" #kname "_v" #vname "_dk64_dv64"  )]] kernel flash_attn_ext_vec_t kernel_flash_attn_ext_vec<FA_TYPES, kblk, knl, kdeq, vblk, vnl, vdeq, 64,  64,  2>; \
+    template [[host_name("kernel_flash_attn_ext_vec_k" #kname "_v" #vname "_dk128_dv128")]] kernel flash_attn_ext_vec_t kernel_flash_attn_ext_vec<FA_TYPES, kblk, knl, kdeq, vblk, vnl, vdeq, 128, 128, 1>; \
+    template [[host_name("kernel_flash_attn_ext_vec_k" #kname "_v" #vname "_dk256_dv256")]] kernel flash_attn_ext_vec_t kernel_flash_attn_ext_vec<FA_TYPES, kblk, knl, kdeq, vblk, vnl, vdeq, 256, 256, 1>; \
+    template [[host_name("kernel_flash_attn_ext_vec_k" #kname "_v" #vname "_dk512_dv512")]] kernel flash_attn_ext_vec_t kernel_flash_attn_ext_vec<FA_TYPES, kblk, knl, kdeq, vblk, vnl, vdeq, 512, 512, 1>;
+
+INST_FA_VEC_PAIR(q8_0,    block_q8_0,      8,              dequantize_q8_0_t4,      planar3, block_planar3_0, NL_PLANAR3_VEC, dequantize_planar3_0_t4)
+INST_FA_VEC_PAIR(planar3, block_planar3_0, NL_PLANAR3_VEC, dequantize_planar3_0_t4, q8_0,    block_q8_0,      8,              dequantize_q8_0_t4)
+INST_FA_VEC_PAIR(q8_0,    block_q8_0,      8,              dequantize_q8_0_t4,      iso3,    block_iso3_0,    NL_ISO3_VEC,    dequantize_iso3_0_t4)
+INST_FA_VEC_PAIR(iso3,    block_iso3_0,    NL_ISO3_VEC,    dequantize_iso3_0_t4,    q8_0,    block_q8_0,      8,              dequantize_q8_0_t4)
+INST_FA_VEC_PAIR(planar3, block_planar3_0, NL_PLANAR3_VEC, dequantize_planar3_0_t4, iso3,    block_iso3_0,    NL_ISO3_VEC,    dequantize_iso3_0_t4)
+INST_FA_VEC_PAIR(iso3,    block_iso3_0,    NL_ISO3_VEC,    dequantize_iso3_0_t4,    planar3, block_planar3_0, NL_PLANAR3_VEC, dequantize_planar3_0_t4)
+INST_FA_VEC_PAIR(q8_0,    block_q8_0,      8,              dequantize_q8_0_t4,      planar4, block_planar4_0, NL_PLANAR4_VEC, dequantize_planar4_0_t4)
+INST_FA_VEC_PAIR(planar4, block_planar4_0, NL_PLANAR4_VEC, dequantize_planar4_0_t4, q8_0,    block_q8_0,      8,              dequantize_q8_0_t4)
+INST_FA_VEC_PAIR(q8_0,    block_q8_0,      8,              dequantize_q8_0_t4,      iso4,    block_iso4_0,    NL_ISO4_VEC,    dequantize_iso4_0_t4)
+INST_FA_VEC_PAIR(iso4,    block_iso4_0,    NL_ISO4_VEC,    dequantize_iso4_0_t4,    q8_0,    block_q8_0,      8,              dequantize_q8_0_t4)
+INST_FA_VEC_PAIR(planar4, block_planar4_0, NL_PLANAR4_VEC, dequantize_planar4_0_t4, iso4,    block_iso4_0,    NL_ISO4_VEC,    dequantize_iso4_0_t4)
+INST_FA_VEC_PAIR(iso4,    block_iso4_0,    NL_ISO4_VEC,    dequantize_iso4_0_t4,    planar4, block_planar4_0, NL_PLANAR4_VEC, dequantize_planar4_0_t4)
+INST_FA_VEC_PAIR(turbo2,  block_turbo2_0,  NL_TURBO2_VEC,  dequantize_turbo2_0_t4,  planar4, block_planar4_0, NL_PLANAR4_VEC, dequantize_planar4_0_t4)
+INST_FA_VEC_PAIR(planar4, block_planar4_0, NL_PLANAR4_VEC, dequantize_planar4_0_t4, turbo2,  block_turbo2_0,  NL_TURBO2_VEC,  dequantize_turbo2_0_t4)
+INST_FA_VEC_PAIR(turbo3,  block_turbo3_0,  NL_TURBO3_VEC,  dequantize_turbo3_0_t4,  planar4, block_planar4_0, NL_PLANAR4_VEC, dequantize_planar4_0_t4)
+INST_FA_VEC_PAIR(planar4, block_planar4_0, NL_PLANAR4_VEC, dequantize_planar4_0_t4, turbo3,  block_turbo3_0,  NL_TURBO3_VEC,  dequantize_turbo3_0_t4)
+INST_FA_VEC_PAIR(turbo4,  block_turbo4_0,  32,             dequantize_turbo4_0_t4,  planar4, block_planar4_0, NL_PLANAR4_VEC, dequantize_planar4_0_t4)
+INST_FA_VEC_PAIR(planar4, block_planar4_0, NL_PLANAR4_VEC, dequantize_planar4_0_t4, turbo4,  block_turbo4_0,  32,             dequantize_turbo4_0_t4)
+INST_FA_VEC_PAIR(turbo2,  block_turbo2_0,  NL_TURBO2_VEC,  dequantize_turbo2_0_t4,  iso4,    block_iso4_0,    NL_ISO4_VEC,    dequantize_iso4_0_t4)
+INST_FA_VEC_PAIR(iso4,    block_iso4_0,    NL_ISO4_VEC,    dequantize_iso4_0_t4,    turbo2,  block_turbo2_0,  NL_TURBO2_VEC,  dequantize_turbo2_0_t4)
+INST_FA_VEC_PAIR(turbo3,  block_turbo3_0,  NL_TURBO3_VEC,  dequantize_turbo3_0_t4,  iso4,    block_iso4_0,    NL_ISO4_VEC,    dequantize_iso4_0_t4)
+INST_FA_VEC_PAIR(iso4,    block_iso4_0,    NL_ISO4_VEC,    dequantize_iso4_0_t4,    turbo3,  block_turbo3_0,  NL_TURBO3_VEC,  dequantize_turbo3_0_t4)
+INST_FA_VEC_PAIR(turbo4,  block_turbo4_0,  32,             dequantize_turbo4_0_t4,  iso4,    block_iso4_0,    NL_ISO4_VEC,    dequantize_iso4_0_t4)
+INST_FA_VEC_PAIR(iso4,    block_iso4_0,    NL_ISO4_VEC,    dequantize_iso4_0_t4,    turbo4,  block_turbo4_0,  32,             dequantize_turbo4_0_t4)
+
+#undef INST_FA_VEC_PAIR
