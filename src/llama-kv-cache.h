@@ -308,7 +308,6 @@ private:
         std::vector<ggml_tensor *> k_quant_stream;  // pre-built views for quantized tensor
         ggml_type target_type_k = GGML_TYPE_F16;
         bool      k_needs_convert = false;
-
         ggml_tensor * k_rot = nullptr;
         ggml_tensor * v_rot = nullptr;
     };
