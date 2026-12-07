@@ -6,6 +6,7 @@
 #include <vector>
 
 int main() {
+    bool success = true;
     const std::vector<std::pair<std::vector<uint32_t>, std::vector<uint32_t>>> normalization = {
         {{}, {}},
         {{0x65, 0x301}, {0xE9}},
@@ -23,7 +24,46 @@ int main() {
     for (const auto & test : normalization) {
         if (unicode_cpts_normalize_nfc(test.first) != test.second || unicode_cpts_normalize_nfc(test.second) != test.second) {
             fprintf(stderr, "unexpected NFC normalization\n");
-            return 1;
+            success = false;
+            break;
+        }
+    }
+
+    const struct {
+        std::string text;
+        std::vector<uint32_t> expected;
+    } utf8_tests[] = {
+        { "\x7f",                 { 0x7f } },
+        { "\xc2\x80",             { 0x80 } },
+        { "\xdf\xbf",             { 0x7ff } },
+        { "\xe0\xa0\x80",         { 0x800 } },
+        { "\xef\xbf\xbf",         { 0xffff } },
+        { "\xf0\x90\x80\x80",     { 0x10000 } },
+        { "\xf4\x8f\xbf\xbf",     { 0x10ffff } },
+        // Invalid-input cases preserve the existing recovery behavior: one U+FFFD per byte.
+        { "\xc0\xa0",             { 0xfffd, 0xfffd } },
+        { "\xc1\xbf",             { 0xfffd, 0xfffd } },
+        { "\xe0\x80\xa0",         { 0xfffd, 0xfffd, 0xfffd } },
+        { "\xe0\x9f\xbf",         { 0xfffd, 0xfffd, 0xfffd } },
+        { "\xf0\x80\x80\xa0",     { 0xfffd, 0xfffd, 0xfffd, 0xfffd } },
+        { "\xf0\x8f\xbf\xbf",     { 0xfffd, 0xfffd, 0xfffd, 0xfffd } },
+        { "\xf4\x90\x80\x80",     { 0xfffd, 0xfffd, 0xfffd, 0xfffd } },
+        { "\xf5\x80\x80\x80",     { 0xfffd, 0xfffd, 0xfffd, 0xfffd } },
+        { "\xf7\xbf\xbf\xbf",     { 0xfffd, 0xfffd, 0xfffd, 0xfffd } },
+        { "\xe2\x80",             { 0xfffd, 0xfffd } },
+    };
+
+    for (const auto & test : utf8_tests) {
+        auto expected = test.expected;
+        expected.insert(expected.begin(), 'a');
+        expected.push_back('b');
+        if (unicode_cpts_from_utf8("a" + test.text + "b") != expected) {
+            fprintf(stderr, "unexpected UTF-8 decoding for bytes:");
+            for (const unsigned char byte : test.text) {
+                fprintf(stderr, " %02x", byte);
+            }
+            fprintf(stderr, "\n");
+            success = false;
         }
     }
 
@@ -39,8 +79,48 @@ int main() {
             fprintf(stderr, " [%s]", piece.c_str());
         }
         fprintf(stderr, "\n");
-        return 1;
+        success = false;
     }
 
-    return 0;
+    // \p{Lu} and \p{Ll} must split on case, expected output from HF tokenizers
+    const std::vector<std::string> regex_exprs_case = {
+        "[^\\r\\n\\p{L}\\p{N}]?[\\p{Lu}\\p{Lt}\\p{Lm}\\p{Lo}\\p{M}]*[\\p{Ll}\\p{Lm}\\p{Lo}\\p{M}]+(?:'[sS]|'[tT]|'[rR][eE]|'[vV][eE]|'[mM]|'[lL][lL]|'[dD])?|[^\\r\\n\\p{L}\\p{N}]?[\\p{Lu}\\p{Lt}\\p{Lm}\\p{Lo}\\p{M}]+[\\p{Ll}\\p{Lm}\\p{Lo}\\p{M}]*(?:'[sS]|'[tT]|'[rR][eE]|'[vV][eE]|'[mM]|'[lL][lL]|'[dD])?|\\p{N}{1,3}| ?[^\\s\\p{L}\\p{N}]+[\\r\\n/]*|\\s*[\\r\\n]+|\\s+(?!\\S)|\\s+",
+    };
+    const std::vector<std::string> expected_case = {
+        "get", "User", "By", "ID", " HTTPServer", " \xc3\x80" "bc", "D\xc3\x89" "f", " stra\xc3\x9f" "e", "\xc3\x96" "l",
+    };
+    const auto actual_case = unicode_regex_split("getUserByID HTTPServer \xc3\x80" "bcD\xc3\x89" "f stra\xc3\x9f" "e\xc3\x96" "l", regex_exprs_case, false);
+
+    if (actual_case != expected_case) {
+        fprintf(stderr, "unexpected case split:");
+        for (const auto & piece : actual_case) {
+            fprintf(stderr, " [%s]", piece.c_str());
+        }
+        fprintf(stderr, "\n");
+        success = false;
+    }
+
+    const std::vector<std::string> regex_exprs_bytes    = { "\\p{L}+", "\\p{N}+", "\\s+" };
+    const std::string              byte_encode_text     = "\xc4\x80\xc4\xb1\xe0\xa4\x95\xf0\x9f\x98\x80";
+    const auto                     actual_byte_encode   = unicode_regex_split(byte_encode_text, regex_exprs_bytes, true);
+    // GPT-2 byte-level encoding of byte_encode_text, independent of unicode_byte_to_utf8().
+    const std::vector<std::string> expected_byte_encode = {
+        "\xc3\x84\xc4\xa2\xc3\x84\xc2\xb1\xc3\xa0\xc2\xa4\xc4\xb7",
+        "\xc3\xb0\xc5\x81\xc4\xba\xc4\xa2",
+    };
+
+    if (actual_byte_encode != expected_byte_encode) {
+        fprintf(stderr, "unexpected byte-encoded split:");
+        for (const auto & piece : actual_byte_encode) {
+            fprintf(stderr, " [");
+            for (const unsigned char byte : piece) {
+                fprintf(stderr, "%02x", byte);
+            }
+            fprintf(stderr, "]");
+        }
+        fprintf(stderr, "\n");
+        success = false;
+    }
+
+    return success ? 0 : 1;
 }
