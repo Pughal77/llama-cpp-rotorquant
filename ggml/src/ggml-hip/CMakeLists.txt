@@ -95,7 +95,6 @@ list(APPEND GGML_SOURCES_ROCM ${SRCS}
     ../ggml-cuda/template-instances/fattn-vec-instance-iso3_0-q8_0.cu
     ../ggml-cuda/template-instances/fattn-vec-instance-planar4_0-q8_0.cu
     ../ggml-cuda/template-instances/fattn-vec-instance-iso4_0-q8_0.cu
-    ../ggml-cuda/template-instances/fattn-vec-instance-f16-q8_0.cu
     ../ggml-cuda/template-instances/fattn-vec-instance-f16-turbo3_0.cu
     ../ggml-cuda/template-instances/fattn-vec-instance-f16-turbo4_0.cu
     ../ggml-cuda/template-instances/fattn-vec-instance-f16-planar3_0.cu

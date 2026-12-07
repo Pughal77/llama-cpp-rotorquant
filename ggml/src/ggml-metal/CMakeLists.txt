@@ -41,6 +41,7 @@ set(METALLIB_KERNELS_FA_SHARED
 
 set(METALLIB_KERNEL_SOURCES
     kernels/fa_aux.metal
+    kernels/fa_f8_e4m3.metal
     kernels/fa_f16.metal
     kernels/fa_f32.metal
     kernels/fa_q4_0.metal
@@ -48,8 +49,9 @@ set(METALLIB_KERNEL_SOURCES
     kernels/fa_q5_0.metal
     kernels/fa_q5_1.metal
     kernels/fa_q8_0.metal
-    kernels/fa_tensor.metal
     kernels/fa_turbo.metal
+    kernels/fa_tensor.metal
+    kernels/fa_vec_f8_e4m3.metal
     kernels/fa_vec_f16.metal
     kernels/fa_vec_f32.metal
     kernels/fa_vec_q4_0.metal
@@ -105,15 +107,15 @@ if (GGML_METAL_EMBED_LIBRARY)
         set(HEADERS_FOR_SRC ${METALLIB_KERNELS_COMMON})
         file(STRINGS ${SRC} _has_dequantize REGEX "#include \"dequantize\\.h\"")
         file(STRINGS ${SRC} _has_quantize   REGEX "#include \"quantize\\.h\"")
+        if(_has_dequantize)
+            list(APPEND HEADERS_FOR_SRC ${METALLIB_KERNELS_DEQUANTIZE})
+        endif()
         if(_has_dequantize OR _has_quantize)
             list(APPEND HEADERS_FOR_SRC
                 ${METALLIB_KERNELS_TURBO_WHT}
                 ${METALLIB_KERNELS_TURBO_QUANT}
                 ${METALLIB_KERNELS_PLANAR_ISO}
             )
-        endif()
-        if(_has_dequantize)
-            list(APPEND HEADERS_FOR_SRC ${METALLIB_KERNELS_DEQUANTIZE})
         endif()
         if(_has_quantize)
             list(APPEND HEADERS_FOR_SRC ${METALLIB_KERNELS_QUANTIZE})

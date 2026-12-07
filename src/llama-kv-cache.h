@@ -301,9 +301,6 @@ private:
         std::vector<ggml_tensor *> k_stream;
         std::vector<ggml_tensor *> v_stream;
 
-        ggml_tensor * k_rot = nullptr;
-        ggml_tensor * v_rot = nullptr;
-
         // deferred quantization: double-buffer for post-prefill conversion
         // During prefill: k = F16 tensor (k_quant = pre-allocated quantized, empty)
         // After convert: k = k_quant, k_stream = k_quant_stream
@@ -311,6 +308,8 @@ private:
         std::vector<ggml_tensor *> k_quant_stream;  // pre-built views for quantized tensor
         ggml_type target_type_k = GGML_TYPE_F16;
         bool      k_needs_convert = false;
+        ggml_tensor * k_rot = nullptr;
+        ggml_tensor * v_rot = nullptr;
     };
 
     bool v_trans = true;  // the value tensor is transposed

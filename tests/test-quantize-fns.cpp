@@ -92,9 +92,6 @@ static float dot_product_error(const ggml_type_traits_cpu * qfns_cpu, ggml_type 
                                const float * test_data1, const float * test_data2,
                                const float * test_data3, const float * test_data4,
                                const int nrc) {
-    if (!qfns_cpu->vec_dot) {
-        return 0.0f;
-    }
     const auto * vdot = ggml_get_type_traits_cpu(qfns_cpu->vec_dot_type);
     const size_t pad  = 64;
     const size_t bx   = ggml_row_size(src0_type, test_size) + pad;
@@ -373,23 +370,23 @@ static int test_vec_dot_q(bool verbose) {
             const float max_allowed_error = type == GGML_TYPE_TURBO2_0
                 ? MAX_DOT_PRODUCT_ERROR_POLAR2
                 : type == GGML_TYPE_Q2_K || type == GGML_TYPE_IQ2_XS || type == GGML_TYPE_IQ2_XXS ||
-                  type == GGML_TYPE_IQ3_XXS || type == GGML_TYPE_IQ3_S || type == GGML_TYPE_IQ2_S || type == GGML_TYPE_TURBO3_0
+                  type == GGML_TYPE_IQ3_XXS || type == GGML_TYPE_IQ3_S || type == GGML_TYPE_IQ2_S ||
+                  type == GGML_TYPE_TURBO3_0 || type == GGML_TYPE_PLANAR3_0 || type == GGML_TYPE_ISO3_0
                 ? MAX_DOT_PRODUCT_ERROR_LOWBIT
                 : type == GGML_TYPE_Q1_0
                 ? MAX_DOT_PRODUCT_ERROR_BINARY
                 : type == GGML_TYPE_TQ1_0 || type == GGML_TYPE_TQ2_0 || type == GGML_TYPE_Q2_0
                 ? MAX_DOT_PRODUCT_ERROR_TERNARY
-                : type == GGML_TYPE_NVFP4 || type == GGML_TYPE_TURBO4_0
+                : type == GGML_TYPE_NVFP4 || type == GGML_TYPE_TURBO4_0 ||
+                  type == GGML_TYPE_PLANAR4_0 || type == GGML_TYPE_ISO4_0
                 ? MAX_DOT_PRODUCT_ERROR_FP4
                 : MAX_DOT_PRODUCT_ERROR;
 
-            if (qfns_cpu->vec_dot) {
-                const float vec_dot_error = dot_product_error(qfns_cpu, type, test_size, test_data.data(), test_data2.data(), nullptr, nullptr, 1);
-                failed = !(vec_dot_error < max_allowed_error);
-                num_failed += failed;
-                if (failed || verbose) {
-                    printf("%5s dot product error:              %s (%f)\n", ggml_type_name(type), RESULT_STR[failed], vec_dot_error);
-                }
+            const float vec_dot_error = dot_product_error(qfns_cpu, type, test_size, test_data.data(), test_data2.data(), nullptr, nullptr, 1);
+            failed = !(vec_dot_error < max_allowed_error);
+            num_failed += failed;
+            if (failed || verbose) {
+                printf("%5s dot product error:              %s (%f)\n", ggml_type_name(type), RESULT_STR[failed], vec_dot_error);
             }
 
             // Test nrc=2 path for types that support it
