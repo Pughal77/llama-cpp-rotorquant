@@ -3712,7 +3712,7 @@ size_t ggml_metal_op_flash_attn_ext_extra_tmp(const ggml_tensor * op) {
 size_t ggml_metal_op_flash_attn_ext_extra_kv_f16(const ggml_tensor * op) {
     assert(op->op == GGML_OP_FLASH_ATTN_EXT);
 
-    if (!ggml_is_quantized(op->src[1]->type)) {
+    if (!ggml_is_quantized(op->src[1]->type) && !ggml_is_quantized(op->src[2]->type)) {
         return 0;
     }
 
